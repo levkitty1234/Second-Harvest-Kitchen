@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf6f0">
+  <meta name="description" content="Help Second Harvest Kitchen launch a Sydney food truck turning rescued supermarket surplus into pay-what-you-can community meals.">
+  <title>Kickstarter Campaign: Second Harvest Kitchen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #faf6f0;
+      --paper: #fffdf9;
+      --green: #1e4d3b;
+      --green-dark: #143b2c;
+      --orange: #e06d3b;
+      --orange-dark: #c9552a;
+      --charcoal: #2b2b2b;
+      --muted: #716f68;
+      --line: #e9e1d6;
+      --serif: "Fraunces", Georgia, serif;
+      --sans: "DM Sans", sans-serif;
+      --shadow: 0 18px 48px rgba(48, 41, 30, .09);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body { margin: 0; color: var(--charcoal); background: var(--cream); font-family: var(--sans); font-size: 15px; line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow { color: var(--orange-dark); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--serif); line-height: 1.1; }
+    h2 { color: var(--green); font-size: clamp(32px, 4vw, 48px); letter-spacing: -.035em; }
+    .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 9px; border: 0; border-radius: 8px; padding: 0 20px; background: var(--orange); color: white; font-size: 13px; font-weight: 700; cursor: pointer; transition: background .2s, transform .2s, box-shadow .2s; }
+    .button:hover { background: var(--orange-dark); box-shadow: 0 7px 18px #e06d3b38; transform: translateY(-2px); }
+    .button-green { background: var(--green); }
+    .button-green:hover { background: var(--green-dark); box-shadow: 0 7px 18px #1e4d3b32; }
+    .button-outline { border: 1px solid var(--line); background: transparent; color: var(--green); }
+    .button-outline:hover { border-color: var(--green); background: #1e4d3b08; box-shadow: none; }
+    .icon { width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Navigation */
+    .topbar { position: sticky; z-index: 20; top: 0; border-bottom: 1px solid rgba(30,77,59,.08); background: rgba(250,246,240,.93); backdrop-filter: blur(14px); }
+    .nav { display: flex; height: 78px; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 10px; color: var(--green); }
+    .brand-mark { width: 43px; height: 43px; }
+    .brand-name { font-family: var(--serif); font-size: 16px; font-weight: 700; letter-spacing: -.03em; line-height: 1.05; }
+    .brand-name small { display: block; margin-top: 4px; font-family: var(--sans); font-size: 8px; font-weight: 700; letter-spacing: .13em; }
+    .nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 38px); margin-left: auto; }
+    .nav-links a { color: #4c5049; font-size: 12px; font-weight: 600; transition: color .2s; }
+    .nav-links a:hover { color: var(--orange-dark); }
+    .nav-cta { min-height: 42px; padding-inline: 16px; font-size: 12px; }
+    .menu-toggle { display: none; width: 42px; height: 42px; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--green); cursor: pointer; }
+
+    /* Second Serve initiative */
+    .second-serve { padding: 88px 0 94px; background: #f2ece2; }
+    .serve-intro { max-width: 700px; margin: -20px auto 34px; color: var(--muted); font-size: 13px; line-height: 1.85; text-align: center; }
+    .serve-banner { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; min-height: 270px; margin-bottom: 48px; border-radius: 14px; background: var(--green); box-shadow: var(--shadow); }
+    .serve-banner-panel { position: relative; min-height: 270px; overflow: hidden; }
+    .serve-banner-panel::after { position: absolute; inset: 0; background: linear-gradient(180deg, #17171105 25%, #171711b8 100%); content: ""; }
+    .serve-banner-panel img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; }
+    .serve-banner-copy { position: absolute; z-index: 1; right: 24px; bottom: 23px; left: 24px; color: white; }
+    .serve-banner-copy span { display: inline-block; margin-bottom: 7px; color: #ffe0bb; font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .serve-banner-copy h3 { margin: 0 0 5px; font-size: 25px; }
+    .serve-banner-copy p { max-width: 330px; margin: 0; color: #f5eee4; font-size: 11px; }
+    .serve-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 47px; }
+    .serve-step { padding: 21px 19px 19px; border: 1px solid #e8dfd3; border-radius: 10px; background: var(--paper); }
+    .serve-step-top { display: flex; align-items: center; gap: 9px; margin-bottom: 13px; }
+    .serve-step-number { display: grid; width: 30px; height: 30px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: #e9eee7; color: var(--green); font-family: var(--serif); font-size: 13px; font-weight: 700; }
+    .serve-step:nth-child(2) .serve-step-number { background: #f8e9de; color: var(--orange-dark); }
+    .serve-step:nth-child(3) .serve-step-number { background: #f1e9d8; color: #9c7435; }
+    .serve-step:nth-child(4) .serve-step-number { background: #e5eeea; color: #317161; }
+    .serve-step time { color: var(--orange-dark); font-size: 9px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+    .serve-step h3 { margin: 0 0 8px; color: var(--green); font-size: 18px; }
+    .serve-step p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.8; }
+    .serve-support { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; margin-bottom: 42px; }
+    .serve-funding, .serve-rewards { padding: 27px 28px; border: 1px solid #e8dfd3; border-radius: 11px; background: var(--paper); }
+    .serve-funding h3, .serve-rewards h3 { margin: 0 0 6px; color: var(--green); font-family: var(--serif); font-size: 23px; }
+    .serve-funding > p, .serve-rewards > p { margin-bottom: 20px; color: var(--muted); font-size: 11px; }
+    .funding-breakdown { display: grid; grid-template-columns: 144px 1fr; align-items: center; gap: 22px; }
+    .funding-pie { display: grid; width: 144px; aspect-ratio: 1; place-items: center; border-radius: 50%; background: conic-gradient(var(--green) 0% 50%, var(--orange) 50% 80%, #d7ad58 80% 100%); }
+    .funding-pie::before { width: 86px; aspect-ratio: 1; border-radius: 50%; background: var(--paper); content: ""; }
+    .funding-legend { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .funding-legend li { display: grid; grid-template-columns: 11px 1fr auto; align-items: center; gap: 8px; color: #5f5e58; font-size: 10px; }
+    .legend-swatch { width: 10px; height: 10px; border-radius: 3px; background: var(--green); }
+    .funding-legend li:nth-child(2) .legend-swatch { background: var(--orange); }
+    .funding-legend li:nth-child(3) .legend-swatch { background: #d7ad58; }
+    .funding-legend strong { color: var(--green); font-size: 11px; }
+    .serve-reward-grid { display: grid; gap: 10px; }
+    .serve-reward { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; padding: 13px; border: 1px solid var(--line); border-radius: 8px; }
+    .serve-reward strong { display: block; color: var(--green); font-family: var(--serif); font-size: 17px; }
+    .serve-reward span { display: block; color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .serve-reward .button { min-height: 37px; padding-inline: 11px; font-size: 10px; }
+    .serve-who { padding-top: 5px; }
+    .serve-who .section-heading { margin-bottom: 28px; }
+    .serve-who-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .serve-who-card { padding: 21px; border-radius: 9px; background: #fffdf9b8; }
+    .serve-who-card h3 { margin: 0 0 7px; color: var(--green); font-size: 18px; }
+    .serve-who-card p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.8; }
+    .serve-dignity { margin-top: 17px; padding: 19px 23px; border-left: 3px solid var(--orange); border-radius: 0 8px 8px 0; background: #fffdf9b8; color: #5f5e58; font-size: 11px; line-height: 1.8; }
+    .serve-dignity strong { color: var(--green); }
+
+    /* Hero */
+    .hero { overflow: hidden; padding: 65px 0 78px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(320px, .82fr); align-items: center; gap: 54px; }
+    .hero-copy { padding: 8px 0 12px; }
+    .hero h1 { max-width: 650px; margin: 14px 0 20px; color: var(--green); font-size: clamp(42px, 5.3vw, 66px); letter-spacing: -.055em; }
+    .hero-copy > p { max-width: 560px; margin-bottom: 24px; color: #62625b; font-size: 15px; line-height: 1.85; }
+    .hero-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .backer-note { display: flex; align-items: center; gap: 9px; margin-top: 22px; color: var(--muted); font-size: 11px; }
+    .avatar-stack { display: flex; }
+    .avatar { display: grid; width: 26px; height: 26px; place-items: center; margin-left: -6px; border: 2px solid var(--cream); border-radius: 50%; background: #d7a278; color: white; font-size: 9px; font-weight: 700; }
+    .avatar:first-child { margin-left: 0; background: #77937a; }
+    .avatar:nth-child(2) { background: #c07c5f; }
+    .avatar:nth-child(3) { background: #8d7997; }
+    .avatar:nth-child(4) { background: #d4a948; }
+    .avatar:nth-child(5) { background: #668f99; }
+    .hero-visual { position: relative; }
+    .video-frame { position: relative; overflow: hidden; height: 370px; border-radius: 14px; background: #66503a; box-shadow: var(--shadow); }
+    .video-frame::after { position: absolute; inset: 0; background: linear-gradient(180deg, #1d1b1510 40%, #171711a6 100%); content: ""; }
+    .video-frame img { width: 100%; height: 100%; object-fit: cover; filter: sepia(.12) saturate(1.15) brightness(.86); }
+    .video-label { position: absolute; z-index: 1; bottom: 22px; left: 24px; color: white; }
+    .video-label strong { display: block; font-family: var(--serif); font-size: 19px; }
+    .video-label span { font-size: 11px; opacity: .8; }
+    .play-button { position: absolute; z-index: 2; top: 50%; left: 50%; display: grid; width: 66px; height: 66px; place-items: center; border: 1px solid #ffffff8a; border-radius: 50%; background: #fffdf0ed; color: var(--green); cursor: pointer; transform: translate(-50%, -50%); transition: transform .2s, background .2s; }
+    .play-button:hover { background: white; transform: translate(-50%, -50%) scale(1.08); }
+    .play-button svg { width: 19px; height: 19px; margin-left: 3px; fill: currentColor; }
+    .video-sticker { position: absolute; top: -19px; right: -17px; display: grid; width: 83px; height: 83px; place-items: center; border: 5px solid var(--cream); border-radius: 50%; background: var(--orange); color: white; font-family: var(--serif); font-size: 13px; font-weight: 700; line-height: 1.15; text-align: center; transform: rotate(9deg); }
+    .funding-card { position: relative; z-index: 3; width: min(360px, 94%); margin: -38px 0 0 auto; padding: 22px 24px 23px; border: 1px solid #eee7dc; border-radius: 12px; background: var(--paper); box-shadow: var(--shadow); }
+    .funding-card .raised { margin-bottom: 0; color: var(--green); font-family: var(--serif); font-size: 30px; font-weight: 700; letter-spacing: -.04em; }
+    .funding-card .goal { margin: 0; color: var(--muted); font-size: 11px; }
+    .progress { overflow: hidden; height: 9px; margin: 16px 0 9px; border-radius: 99px; background: #eee8dd; }
+    .progress > span { display: block; width: 73.8%; height: 100%; border-radius: inherit; background: var(--orange); }
+    .progress-meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 10px; }
+    .progress-meta strong { color: var(--orange-dark); }
+    .funding-stats { display: grid; grid-template-columns: 1fr 1fr; margin: 21px 0 19px; padding: 15px 0; border-block: 1px solid var(--line); }
+    .funding-stats div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+    .funding-stats strong { display: block; color: var(--green); font-family: var(--serif); font-size: 21px; line-height: 1.2; }
+    .funding-stats span { color: var(--muted); font-size: 10px; }
+    .funding-actions { display: grid; grid-template-columns: 1.15fr .85fr; gap: 9px; }
+    .funding-actions .button { min-height: 44px; padding-inline: 10px; font-size: 11px; }
+    .trust-note { margin: 11px 0 0; color: #858078; font-size: 9px; text-align: center; }
+
+    /* Mission */
+    .mission { padding: 83px 0; background: #f2ece2; }
+    .mission-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 78px; }
+    .mission h2 { margin: 12px 0 20px; }
+    .mission-copy p { margin: 0; color: #66655e; font-size: 14px; line-height: 1.9; }
+    .mission-copy strong { color: var(--green); }
+    .mission-quote { position: relative; padding: 35px 36px 31px; border-radius: 12px; background: var(--green); color: white; }
+    .quote-mark { display: block; margin-bottom: 8px; color: #f2a47d; font-family: var(--serif); font-size: 50px; line-height: .8; }
+    .mission-quote blockquote { margin: 0; font-family: var(--serif); font-size: clamp(21px, 2.5vw, 29px); font-weight: 600; letter-spacing: -.025em; line-height: 1.35; }
+    .mission-quote cite { display: block; margin-top: 20px; color: #c5d0c8; font-size: 10px; font-style: normal; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+
+    /* Process */
+    .process { padding: 88px 0 91px; }
+    .section-heading { max-width: 620px; margin: 0 auto 48px; text-align: center; }
+    .section-heading h2 { margin: 10px 0 12px; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 13px; }
+    .steps { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 27px; }
+    .steps::before { position: absolute; top: 30px; right: 12%; left: 12%; height: 1px; border-top: 1px dashed #c9c4b8; content: ""; }
+    .step { position: relative; z-index: 1; text-align: center; }
+    .step-icon { display: grid; width: 61px; height: 61px; place-items: center; margin: 0 auto 20px; border: 5px solid var(--cream); border-radius: 50%; background: #e9eee7; color: var(--green); }
+    .step-icon svg { width: 23px; height: 23px; }
+    .step:nth-child(2) .step-icon { background: #f8e9de; color: var(--orange-dark); }
+    .step:nth-child(3) .step-icon { background: #f1e9d8; color: #9c7435; }
+    .step:nth-child(4) .step-icon { background: #e5eeea; color: #317161; }
+    .step-number { color: var(--orange-dark); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .step h3 { min-height: 48px; margin: 6px 0 8px; color: var(--green); font-size: 19px; }
+    .step p { max-width: 230px; margin: 0 auto; color: var(--muted); font-size: 11px; line-height: 1.8; }
+    .impact-blurb { max-width: 285px; margin: 12px 0 0; color: #d2ded5; font-size: 11px; line-height: 1.75; }
+    .dashboard-kicker { display: inline-flex; align-items: center; gap: 7px; color: #f2a47d; font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .dashboard-kicker svg { width: 15px; height: 15px; }
+    .dashboard-note { margin: 11px 0 0; color: #a9beb0; font-size: 9px; text-align: right; }
+
+    /* Impact */
+    .impact { position: relative; overflow: hidden; padding: 48px 0 50px; background: var(--green); color: white; }
+    .impact::before, .impact::after { position: absolute; width: 270px; height: 270px; border: 1px solid #ffffff12; border-radius: 50%; content: ""; }
+    .impact::before { top: -195px; left: -68px; box-shadow: 0 0 0 28px #ffffff08, 0 0 0 58px #ffffff06; }
+    .impact::after { right: -110px; bottom: -218px; box-shadow: 0 0 0 28px #ffffff08, 0 0 0 58px #ffffff06; }
+    .impact-inner { position: relative; z-index: 1; display: grid; grid-template-columns: .85fr 2fr; align-items: center; gap: 40px; }
+    .impact-title .eyebrow { color: #f2a47d; }
+    .impact-title h2 { margin: 7px 0 0; color: white; font-size: 31px; }
+    .impact-stats { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .impact-stat { padding: 5px 20px; border-left: 1px solid #ffffff2b; }
+    .impact-stat strong { display: block; color: #fff8e9; font-family: var(--serif); font-size: clamp(28px, 3.2vw, 40px); letter-spacing: -.04em; line-height: 1.1; }
+    .impact-stat span { display: block; margin-top: 7px; color: #d2ded5; font-size: 10px; }
+
+    /* Rewards */
+    .rewards { padding: 88px 0 92px; background: #f2ece2; }
+    .reward-grid { display: grid; grid-template-columns: repeat(3, 1fr); align-items: stretch; gap: 18px; }
+    .reward-card { position: relative; display: flex; flex-direction: column; min-height: 333px; padding: 28px 25px 24px; border: 1px solid #e8dfd3; border-radius: 11px; background: var(--paper); transition: transform .2s, box-shadow .2s; }
+    .reward-card:hover { box-shadow: var(--shadow); transform: translateY(-4px); }
+    .reward-card.popular { border: 2px solid var(--orange); }
+    .popular-tag { position: absolute; top: -12px; right: 17px; padding: 4px 11px; border-radius: 99px; background: var(--orange); color: white; font-size: 9px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+    .reward-level { color: var(--orange-dark); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .reward-price { margin: 10px 0 0; color: var(--green); font-family: var(--serif); font-size: 39px; font-weight: 700; letter-spacing: -.05em; line-height: 1; }
+    .reward-price span { font-family: var(--sans); font-size: 12px; font-weight: 500; letter-spacing: 0; }
+    .reward-card h3 { margin: 15px 0 11px; color: var(--green); font-size: 21px; }
+    .reward-card ul { display: grid; gap: 9px; margin: 0 0 23px; padding: 0; list-style: none; }
+    .reward-card li { display: flex; align-items: flex-start; gap: 9px; color: #66655e; font-size: 11px; line-height: 1.6; }
+    .reward-card li svg { width: 15px; height: 15px; margin-top: 2px; color: #59846e; }
+    .reward-card .button { width: 100%; min-height: 44px; margin-top: auto; font-size: 11px; }
+    .reward-note { margin: 24px 0 0; color: #77756e; font-size: 10px; text-align: center; }
+
+    /* Community */
+    .community { padding: 87px 0 91px; }
+    .community-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .community-card { min-height: 203px; padding: 25px 24px 22px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+    .community-icon { display: grid; width: 41px; height: 41px; place-items: center; margin-bottom: 16px; border-radius: 10px; background: #e9eee7; color: var(--green); }
+    .community-card:nth-child(2) .community-icon { background: #f8e9de; color: var(--orange-dark); }
+    .community-card:nth-child(3) .community-icon { background: #f1e9d8; color: #9c7435; }
+    .community-icon svg { width: 20px; height: 20px; }
+    .community-card h3 { margin: 0 0 8px; color: var(--green); font-size: 20px; }
+    .community-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+    .community-how { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-top: 20px; padding: 21px 24px; border-radius: 10px; background: #e9eee7; }
+    .community-how strong { display: block; margin-bottom: 5px; color: var(--green); font-family: var(--serif); font-size: 17px; }
+    .community-how p { margin: 0; color: #5f665e; font-size: 11px; line-height: 1.8; }
+
+    /* Footer */
+    footer { padding: 55px 0 22px; background: #173d2e; color: white; }
+    .footer-grid { display: grid; grid-template-columns: 1.15fr 1fr .85fr; gap: 52px; padding-bottom: 40px; }
+    .footer-brand { color: white; }
+    .footer-brand .brand-mark { width: 48px; height: 48px; }
+    .footer-about { max-width: 270px; margin: 17px 0 0; color: #c4d2c8; font-size: 11px; line-height: 1.8; }
+    footer h3 { margin: 4px 0 13px; color: white; font-family: var(--sans); font-size: 12px; font-weight: 700; }
+    .newsletter-copy { margin-bottom: 13px; color: #c4d2c8; font-size: 11px; }
+    .newsletter-form { display: flex; gap: 7px; }
+    .newsletter-form input { width: 100%; min-width: 0; height: 43px; padding: 0 12px; border: 1px solid #ffffff32; border-radius: 6px; outline: 0; background: #ffffff0c; color: white; font-size: 11px; }
+    .newsletter-form input::placeholder { color: #bdc9c0; }
+    .newsletter-form input:focus { border-color: #f2a47d; }
+    .newsletter-form .button { min-height: 43px; padding: 0 13px; font-size: 10px; }
+    .form-message { min-height: 17px; margin: 7px 0 0; color: #f2b496; font-size: 10px; }
+    .socials { display: flex; gap: 9px; margin-top: 19px; }
+    .social-link { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid #ffffff3b; border-radius: 50%; color: white; transition: background .2s; }
+    .social-link:hover { background: #ffffff1b; }
+    .social-link svg { width: 15px; height: 15px; }
+    .footer-location p { margin: 0 0 10px; color: #c4d2c8; font-size: 11px; line-height: 1.8; }
+    .footer-location a { color: #f2a47d; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 15px; padding-top: 17px; border-top: 1px solid #ffffff24; color: #a9beb0; font-size: 9px; }
+    .footer-bottom a:hover { color: white; }
+
+    /* Modal and toast */
+    dialog { width: min(460px, calc(100% - 30px)); padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); color: var(--charcoal); box-shadow: 0 25px 80px #0004; }
+    dialog::backdrop { background: #13251dd1; backdrop-filter: blur(4px); }
+    .dialog-content { position: relative; padding: 34px; }
+    .dialog-close { position: absolute; top: 14px; right: 15px; display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--green); cursor: pointer; }
+    .dialog-content h2 { margin: 9px 0 10px; font-size: 31px; }
+    .dialog-content p { color: var(--muted); font-size: 13px; }
+    .pledge-summary { display: flex; justify-content: space-between; margin: 21px 0; padding: 15px 0; border-block: 1px solid var(--line); color: var(--green); font-weight: 700; }
+    .dialog-content .button { width: 100%; }
+    .video-dialog .dialog-content { padding: 0; }
+    .video-dialog img { width: 100%; height: 245px; object-fit: cover; border-radius: 13px 13px 0 0; }
+    .video-dialog-copy { padding: 24px 28px 27px; }
+    .video-dialog-copy h2 { font-size: 27px; }
+    .story-beats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 17px; }
+    .story-beat { padding: 10px; border-radius: 7px; background: #f2ece2; }
+    .story-beat span { display: block; margin-bottom: 4px; color: var(--orange-dark); font-size: 8px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .story-beat strong { color: var(--green); font-size: 10px; line-height: 1.4; }
+    .toast { position: fixed; z-index: 30; right: 24px; bottom: 24px; max-width: calc(100% - 48px); padding: 13px 18px; border-radius: 8px; background: var(--green-dark); color: white; box-shadow: var(--shadow); font-size: 12px; opacity: 0; pointer-events: none; transform: translateY(12px); transition: opacity .2s, transform .2s; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 920px) {
+      .hero-grid { grid-template-columns: 1fr 1fr; gap: 35px; }
+      .hero h1 { font-size: clamp(41px, 6vw, 58px); }
+      .video-frame { height: 320px; }
+      .mission-grid { gap: 40px; }
+      .impact-inner { grid-template-columns: 1fr; gap: 25px; }
+      .impact-title { text-align: center; }
+      .impact-blurb { max-width: 480px; margin-inline: auto; }
+      .dashboard-note { text-align: center; }
+      .footer-grid { gap: 30px; }
+      .serve-steps { grid-template-columns: 1fr 1fr; }
+      .funding-breakdown { grid-template-columns: 120px 1fr; gap: 15px; }
+      .funding-pie { width: 120px; }
+      .funding-pie::before { width: 72px; }
+      .nav-links { position: absolute; top: 77px; right: 0; left: 0; display: none; align-items: stretch; gap: 0; margin-left: 0; padding: 8px 18px 14px; border-bottom: 1px solid var(--line); background: var(--cream); box-shadow: 0 12px 18px #2b2b2b0d; }
+      .nav-links.open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 12px 8px; border-bottom: 1px solid #e9e1d699; font-size: 13px; }
+      .nav-links a:last-child { border-bottom: 0; }
+      .menu-toggle { display: inline-flex; }
+    }
+    @media (max-width: 700px) {
+      .wrap { width: min(100% - 36px, 520px); }
+      .nav { height: 68px; }
+      .menu-toggle { display: inline-flex; margin-left: auto; }
+      .nav-cta { display: none; }
+      .nav-links { position: absolute; top: 67px; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 8px 18px 14px; border-bottom: 1px solid var(--line); background: var(--cream); box-shadow: 0 12px 18px #2b2b2b0d; }
+      .nav-links.open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 12px 8px; border-bottom: 1px solid #e9e1d699; font-size: 13px; }
+      .nav-links a:last-child { border-bottom: 0; }
+      .hero { padding: 43px 0 55px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 34px; }
+      .hero h1 { max-width: 540px; font-size: clamp(43px, 10.4vw, 60px); }
+      .hero-copy > p { font-size: 14px; }
+      .video-frame { height: clamp(255px, 68vw, 370px); }
+      .video-sticker { right: -8px; width: 72px; height: 72px; font-size: 11px; }
+      .funding-card { width: min(100% - 20px, 400px); margin: -24px auto 0; }
+      .mission { padding: 63px 0; }
+      .mission-grid { grid-template-columns: 1fr; gap: 28px; }
+      .mission-quote { padding: 29px 27px 26px; }
+      .process, .community { padding: 66px 0; }
+      .section-heading { margin-bottom: 34px; }
+      .steps { grid-template-columns: 1fr 1fr; gap: 29px 15px; }
+      .steps::before { display: none; }
+      .step h3 { min-height: 0; font-size: 18px; }
+      .step p { font-size: 11px; }
+      .impact { padding: 39px 0; }
+      .impact-stats { gap: 0; }
+      .impact-stat { padding: 5px 11px; }
+      .impact-stat:first-child { border-left: 0; }
+      .impact-stat strong { font-size: clamp(23px, 6vw, 34px); }
+      .impact-stat span { font-size: 9px; }
+      .rewards { padding: 66px 0; }
+      .reward-grid { grid-template-columns: 1fr; gap: 20px; max-width: 410px; margin: auto; }
+      .reward-card { min-height: 0; padding: 25px 23px 22px; }
+      .community-grid { grid-template-columns: 1fr; gap: 12px; }
+      .community-how { grid-template-columns: 1fr; gap: 16px; }
+      .community-card { min-height: 0; }
+      .second-serve { padding: 66px 0; }
+      .serve-banner { grid-template-columns: 1fr; margin-bottom: 34px; }
+      .serve-banner-panel { min-height: 230px; }
+      .serve-steps { gap: 10px; margin-bottom: 32px; }
+      .serve-step { padding: 17px 15px; }
+      .serve-support { grid-template-columns: 1fr; gap: 13px; margin-bottom: 32px; }
+      .serve-funding, .serve-rewards { padding: 22px 20px; }
+      .serve-who-grid { grid-template-columns: 1fr; gap: 10px; }
+      .serve-who-card { padding: 18px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px 22px; }
+      .footer-grid > :first-child { grid-column: 1 / -1; }
+      .footer-about { max-width: 380px; }
+      .newsletter-form { flex-wrap: wrap; }
+      .newsletter-form input { flex: 1 1 160px; }
+      .footer-bottom { flex-wrap: wrap; }
+    }
+    @media (max-width: 390px) {
+      .hero h1 { font-size: 41px; }
+      .hero-cta-row .button { min-height: 45px; padding-inline: 14px; }
+      .impact-stats { grid-template-columns: 1fr; gap: 12px; }
+      .impact-stat { padding: 8px 0; border-left: 0; border-top: 1px solid #ffffff2b; text-align: center; }
+      .impact-stat:first-child { border-top: 0; }
+      .impact-stat span { margin-top: 2px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-grid > :first-child { grid-column: auto; }
+      .footer-grid > :last-child { grid-row: auto; }
+      .serve-steps { grid-template-columns: 1fr; }
+      .funding-breakdown { grid-template-columns: 105px 1fr; gap: 13px; }
+      .funding-pie { width: 105px; }
+      .funding-pie::before { width: 64px; }
+      .serve-reward { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Second Harvest Kitchen home">
+        <svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-label="Second Harvest Kitchen — Good food deserves a second chance. Smiling wonky carrot hugging a soup bowl.">
+          <circle cx="32" cy="32" r="30" fill="#1e4d3b"/>
+          <path d="M22 18c1-5 0-8-2-11m8 10c3-5 4-8 3-12m5 13c4-4 6-7 6-10" fill="none" stroke="#92b477" stroke-width="3" stroke-linecap="round"/>
+          <path d="M23 18c7-5 17-3 21 5l-7 22-10 8-7-11-2-15c0-4 1-7 5-9Z" fill="#ed934d"/>
+          <path d="m23 29 5 3m9-7-4 5m-8 9 5-1" fill="none" stroke="#d87937" stroke-width="2" stroke-linecap="round"/>
+          <path d="M18 37c-4 0-6-3-7-6m35 6c4 0 6-3 7-6" fill="none" stroke="#ed934d" stroke-width="3" stroke-linecap="round"/>
+          <path d="M17 39h30l-3 10c-1 3-4 5-8 5H28c-4 0-7-2-8-5l-3-10Z" fill="#fff5df"/>
+          <path d="M14 37h36" fill="none" stroke="#f1bf74" stroke-width="4" stroke-linecap="round"/>
+          <path d="M25 35c2 2 5 2 7 0" fill="none" stroke="#4d3427" stroke-width="1.7" stroke-linecap="round"/>
+          <circle cx="24" cy="30" r="1.4" fill="#4d3427"/><circle cx="35" cy="28" r="1.4" fill="#4d3427"/>
+        </svg>
+        <span class="brand-name">Second Harvest<small>KITCHEN · GOOD FOOD DESERVES A SECOND CHANCE</small></span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="#mission">Our Mission</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#rewards">Rewards</a>
+        <a href="#impact">Live Impact</a>
+        <a href="#second-serve">Second Serve</a>
+      </div>
+      <a class="button nav-cta" href="#rewards">Back This Project <span aria-hidden="true">→</span></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Good food deserves a second chance</span>
+          <h1>Turning supermarket surplus into pay-what-you-can community meals.</h1>
+          <p>Every afternoon, tonnes of fresh, slightly bruised produce are thrown away in Sydney. Help us launch our mobile food truck and rescue it before it hits the bin.</p>
+          <div class="hero-cta-row">
+            <a class="button" href="#rewards">Back our food truck <span aria-hidden="true">→</span></a>
+            <a class="button button-outline" href="#mission">Meet the mission</a>
+          </div>
+          <div class="backer-note">
+            <div class="avatar-stack" aria-hidden="true"><span class="avatar">J</span><span class="avatar">M</span><span class="avatar">A</span><span class="avatar">S</span><span class="avatar">+</span></div>
+            <span>Join <strong>312 good-food people</strong> making it happen</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="video-frame">
+            <img src="https://images.unsplash.com/photo-1565123409695-7b5ef63a2efb?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="A blue food truck ready to serve a neighbourhood meal" fetchpriority="high">
+            <button class="play-button" type="button" aria-label="Play our story">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8c0-.8.9-1.3 1.6-.9l11 6.7a1.6 1.6 0 0 1 0 2.8l-11 6.7c-.7.4-1.6-.1-1.6-.9V4.8Z"/></svg>
+            </button>
+            <div class="video-label"><strong>A little good goes a long way.</strong><span>Our story · 1 min</span></div>
+          </div>
+          <div class="video-sticker">100%<br>good<br>food</div>
+          <div class="funding-card">
+            <p class="raised">$18,450</p>
+            <p class="goal">raised of $25,000 goal</p>
+            <div class="progress" role="progressbar" aria-label="Funding progress" aria-valuenow="74" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+            <div class="progress-meta"><strong>74% funded</strong><span>$6,550 to go!</span></div>
+            <div class="funding-stats">
+              <div><strong>312</strong><span>kind backers</span></div>
+              <div><strong>14 days</strong><span>left to make it</span></div>
+            </div>
+            <div class="funding-actions">
+              <a class="button" href="#rewards">Back this project</a>
+              <button class="button button-outline share-button" type="button">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.7 6.8-4.4m-6.8 7 6.8 4.1"/></svg>
+                Share campaign
+              </button>
+            </div>
+            <p class="trust-note">🔒 Secure pledges · Only charged if we reach our goal</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mission" id="mission">
+      <div class="wrap mission-grid">
+        <div class="mission-copy">
+          <span class="eyebrow">The problem is big. The solution is delicious.</span>
+          <h2>Good food shouldn’t go to waste.</h2>
+          <p>Every afternoon, major supermarkets and local grocers clear out crates of slightly bruised fruit, oddly shaped vegetables and near-expiry bakery items. It’s still fresh and safe to eat, but stores make room for new stock. Founded in Sydney, Second Harvest Kitchen intercepts this surplus at the loading dock before it ever reaches a skip bin, then turns it into a shared table.</p>
+        </div>
+        <div class="mission-quote">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <blockquote>To rescue fresh, unsold supermarket food and transform it into nutritious, pay-what-you-can community meals while building a zero-waste food culture.</blockquote>
+          <cite>Our mission, plain and simple</cite>
+        </div>
+      </div>
+    </section>
+
+    <section class="process" id="how-it-works">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">A little rescue, a lot of good</span>
+          <h2>From wonky veg to wonderful meals.</h2>
+          <p>Our mobile food truck and community prep kitchen work directly with local grocers to rescue, prepare and share food on the very same day.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <div class="step-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M3 7h11v11H3zM14 11h4l3 3v4h-7z"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="17.5" cy="19" r="1.5"/><path d="M6 4v3m5-3v3"/></svg></div>
+            <span class="step-number">Step 01 · 4:00 pm</span>
+            <h3>Rescue run</h3>
+            <p>At 4:00 PM daily, our insulated van collects unsold fruit, vegetables, bread and dairy from participating supermarkets and local grocers.</p>
+          </article>
+          <article class="step">
+            <div class="step-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M7 3v4m10-4v4M5 8h14l-1 12H6L5 8Z"/><path d="M8 13h8m-7 3h6"/></svg></div>
+            <span class="step-number">Step 02 · Cook-up</span>
+            <h3>Mystery menu</h3>
+            <p>Chefs make a fresh menu from that day’s haul: hearty veggie curries, roasted pumpkin soups and artisanal toasties.</p>
+          </article>
+          <article class="step">
+            <div class="step-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M3 20h18M5 20V9l7-5 7 5v11"/><path d="M9 20v-6h6v6M4 9l8-6 8 6"/></svg></div>
+            <span class="step-number">Step 03 · Together</span>
+            <h3>Pay what you can</h3>
+            <p>Each evening we park near university campuses and train stations. Students and locals pay what they can; every paid meal automatically funds a free meal for someone experiencing food insecurity.</p>
+          </article>
+          <article class="step">
+            <div class="step-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21c-4-2-7-5.7-7-10a7 7 0 0 1 14 0c0 4.3-3 8-7 10Z"/><path d="M12 17V8m0 5c-1.8 0-3-1.3-3-3m3 1c1.8 0 3-1.3 3-3"/></svg></div>
+            <span class="step-number">Step 04 · Nothing wasted</span>
+            <h3>Zero-waste scraps</h3>
+            <p>Inedible peelings and trimmings go to local urban farms to be composted.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="impact" id="impact">
+      <div class="wrap impact-inner">
+        <div class="impact-title">
+          <span class="dashboard-kicker"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>Truck-side digital dashboard</span>
+          <h2>Our impact, at a glance.</h2>
+          <p class="impact-blurb">The planned screen on our food truck will show three live measures: food rescued, meals served and CO₂ emissions prevented.</p>
+        </div>
+        <div class="impact-dashboard">
+          <div class="impact-stats" role="group" aria-label="Campaign impact totals">
+            <div class="impact-stat"><strong>4,200+</strong><span>kg of food rescued</span></div>
+            <div class="impact-stat"><strong>8,500+</strong><span>meals served with love</span></div>
+            <div class="impact-stat"><strong>7.9 tonnes</strong><span>of CO₂ prevented</span></div>
+          </div>
+          <p class="dashboard-note">Dashboard preview · campaign totals shown</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="rewards" id="rewards">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">A little thank-you for a big-hearted you</span>
+          <h2>Pick your kind of good.</h2>
+          <p>Every pledge gets our food truck one delicious step closer to the road.</p>
+        </div>
+        <div class="reward-grid">
+          <article class="reward-card">
+            <span class="reward-level">Tier 01 · For the feel-good</span>
+            <p class="reward-price">$15 <span>AUD</span></p>
+            <h3>The Wonky Veggie Hero</h3>
+            <ul>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg> A digital thank-you card, made with love</li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg> One hot meal donated in your name</li>
+            </ul>
+            <button class="button button-green select-reward" type="button" data-reward="The Wonky Veggie Hero" data-amount="$15">Select reward <span aria-hidden="true">→</span></button>
+          </article>
+          <article class="reward-card popular">
+            <span class="popular-tag">Most popular</span>
+            <span class="reward-level">Tier 02 · For the regular</span>
+            <p class="reward-price">$40 <span>AUD</span></p>
+            <h3>The Lunchtime Regular</h3>
+            <ul>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg> A reusable Second Harvest insulated soup flask</li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg> Two free food truck meal vouchers</li>
+            </ul>
+            <button class="button select-reward" type="button" data-reward="The Lunchtime Regular" data-amount="$40">Select reward <span aria-hidden="true">→</span></button>
+          </article>
+          <article class="reward-card">
+            <span class="reward-level">Tier 03 · For the kitchen hero</span>
+            <p class="reward-price">$100 <span>AUD</span></p>
+            <h3>The Zero-Waste Chef</h3>
+            <ul>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg> A ticket to our Sunday “Cook With Scraps” workshop</li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg> Our limited-edition recipe zine</li>
+            </ul>
+            <button class="button button-green select-reward" type="button" data-reward="The Zero-Waste Chef" data-amount="$100">Select reward <span aria-hidden="true">→</span></button>
+          </article>
+        </div>
+        <p class="reward-note">All pledges are in Australian dollars. Your card is only charged if we hit our goal.</p>
+      </div>
+    </section>
+
+    <section class="community">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">It takes a neighbourhood</span>
+          <h2>Good for people. Good for place.</h2>
+        </div>
+        <div class="community-grid">
+          <article class="community-card">
+            <div class="community-icon"><svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-12a3 3 0 0 1 0 6m2 2a5 5 0 0 1 3 4v0"/></svg></div>
+            <h3>Students & families</h3>
+            <p>University students, low-income families and anyone feeling the rising cost of groceries can enjoy fresh, nourishing meals at a price that works for them.</p>
+          </article>
+          <article class="community-card">
+            <div class="community-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 10h1m4 0h1m-6 4h1m4 0h1m-5 7v-4h3v4"/></svg></div>
+            <h3>Local supermarkets</h3>
+            <p>Participating supermarkets and local grocers lower waste collection fees while taking a practical step toward sustainability.</p>
+          </article>
+          <article class="community-card">
+            <div class="community-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21c-4-2-7-5.7-7-10a7 7 0 0 1 14 0c0 4.3-3 8-7 10Z"/><path d="M12 17V8m0 5c-1.8 0-3-1.3-3-3m3 1c1.8 0 3-1.3 3-3"/></svg></div>
+            <h3>The environment</h3>
+            <p>Rescuing good food keeps it out of landfill, helping reduce methane and giving valuable ingredients another life.</p>
+          </article>
+        </div>
+        <div class="community-how">
+          <div>
+            <strong>What changes</strong>
+            <p>Tonnes of edible food are diverted from landfill every month and turned into immediate, dignified support for the community.</p>
+          </div>
+          <div>
+            <strong>How we make it work</strong>
+            <p>Fast, reliable pickup schedules and same-day cooking keep food-safety checks front and centre while turning overlooked ingredients into hot meals.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="second-serve" id="second-serve">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">Another way to give good food a second chance</span>
+          <h2>Meet Second Serve.</h2>
+          <p>One school gate. A whole lot less food waste.</p>
+        </div>
+        <p class="serve-intro">Second Serve is our after-school Mystery Box program: a simple school portal and community smart-fridge system that helps untouched canteen meals find their way to students, families and local neighbours.</p>
+
+        <div class="serve-banner" aria-label="Second Serve campaign: food waste becomes affordable after-school meals">
+          <div class="serve-banner-panel">
+            <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Colourful recycling bins at the curb">
+            <div class="serve-banner-copy">
+              <span>Before · 2:00 pm</span>
+              <h3>Good lunches, going to waste.</h3>
+              <p>Untouched canteen meals deserve a better end to the school day.</p>
+            </div>
+          </div>
+          <div class="serve-banner-panel">
+            <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Students working together in a classroom">
+            <div class="serve-banner-copy">
+              <span>After · 3:15 pm</span>
+              <h3>A little box. A happier afternoon.</h3>
+              <p>Affordable Mystery Boxes make rescued food a feel-good school-gate bargain.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <span class="eyebrow">Four easy steps</span>
+          <h2>From the lunch bell to the school gate.</h2>
+        </div>
+        <div class="serve-steps">
+          <article class="serve-step">
+            <div class="serve-step-top"><span class="serve-step-number">1</span><time datetime="14:00">2:00 pm · Pack up</time></div>
+            <h3>Untouched meals, safely packed</h3>
+            <p>After the final lunch bell, canteen staff pack leftover, untouched pasta, wraps, salads and fruit into eco-friendly, heat-sealed containers.</p>
+          </article>
+          <article class="serve-step">
+            <div class="serve-step-top"><span class="serve-step-number">2</span><time>School portal · Log it</time></div>
+            <h3>One quick app update</h3>
+            <p>Staff log the number of leftover boxes on the Second Serve school portal so families know what’s available.</p>
+          </article>
+          <article class="serve-step">
+            <div class="serve-step-top"><span class="serve-step-number">3</span><time datetime="15:15">3:15 pm · Pick-up</time></div>
+            <h3>Reserve a Mystery Box</h3>
+            <p>Students and parents get an app alert and reserve a box for just $2—or use a discreet student meal voucher for a free box.</p>
+          </article>
+          <article class="serve-step">
+            <div class="serve-step-top"><span class="serve-step-number">4</span><time datetime="15:45">3:45 pm · Smart-fridge</time></div>
+            <h3>Good food, still within reach</h3>
+            <p>Unclaimed boxes go into a solar-powered community fridge by the school gate. Local residents on the school run unlock it with a free QR code.</p>
+          </article>
+        </div>
+
+        <div class="serve-support">
+          <section class="serve-funding" aria-labelledby="serve-funding-title">
+            <span class="eyebrow">Every donation has a job</span>
+            <h3 id="serve-funding-title">Where the funding goes</h3>
+            <p>A simple breakdown of the Second Serve launch budget.</p>
+            <div class="funding-breakdown">
+              <div class="funding-pie" role="img" aria-label="Funding breakdown: 50 percent solar smart-fridge, 30 percent biodegradable containers, 20 percent app setup"></div>
+              <ul class="funding-legend">
+                <li><span class="legend-swatch" aria-hidden="true"></span><span>Solar smart-fridge</span><strong>50%</strong></li>
+                <li><span class="legend-swatch" aria-hidden="true"></span><span>Biodegradable containers</span><strong>30%</strong></li>
+                <li><span class="legend-swatch" aria-hidden="true"></span><span>School app setup</span><strong>20%</strong></li>
+              </ul>
+            </div>
+          </section>
+          <section class="serve-rewards" aria-labelledby="serve-rewards-title">
+            <span class="eyebrow">Back this school-gate idea</span>
+            <h3 id="serve-rewards-title">Little pledge, lovely impact.</h3>
+            <p>Choose a Second Serve reward and help more good lunches find a home.</p>
+            <div class="serve-reward-grid">
+              <div class="serve-reward">
+                <div><strong>$10 AUD · Mystery Box Sponsor</strong><span>Sponsor five free Mystery Boxes for students.</span></div>
+                <button class="button button-green select-reward" type="button" data-reward="Second Serve Mystery Box Sponsor" data-amount="$10">Select</button>
+              </div>
+              <div class="serve-reward">
+                <div><strong>$25 AUD · Second Serve Supporter</strong><span>Get a reusable Second Serve stainless steel spork and sticker.</span></div>
+                <button class="button select-reward" type="button" data-reward="Second Serve Supporter" data-amount="$25">Select</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="serve-who">
+          <div class="section-heading">
+            <span class="eyebrow">The whole school community wins</span>
+            <h2>More than a snack, less than a stigma.</h2>
+          </div>
+          <div class="serve-who-grid">
+            <article class="serve-who-card">
+              <h3>Students & families</h3>
+              <p>Affordable after-school snacks for students and a little breathing room for families facing rising grocery costs.</p>
+            </article>
+            <article class="serve-who-card">
+              <h3>Canteen teams</h3>
+              <p>A meaningful next step for the staff who put care into lunch and hate seeing their hard work thrown away.</p>
+            </article>
+            <article class="serve-who-card">
+              <h3>Schools & neighbourhoods</h3>
+              <p>Less school-level organic waste in landfill and lower waste-disposal fees for the school.</p>
+            </article>
+          </div>
+          <div class="serve-dignity"><strong>Good food, no awkward questions.</strong> Everyone loves a cheap Mystery Box bargain. With discreet meal vouchers, students who need a free dinner can pick it up alongside their peers—building sustainable habits without the stigma.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand footer-brand" href="#top">
+            <svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-label="Second Harvest Kitchen — Good food deserves a second chance. Smiling wonky carrot hugging a soup bowl.">
+              <circle cx="32" cy="32" r="30" fill="#fffdf9"/>
+              <path d="M22 18c1-5 0-8-2-11m8 10c3-5 4-8 3-12m5 13c4-4 6-7 6-10" fill="none" stroke="#92b477" stroke-width="3" stroke-linecap="round"/>
+              <path d="M23 18c7-5 17-3 21 5l-7 22-10 8-7-11-2-15c0-4 1-7 5-9Z" fill="#ed934d"/>
+              <path d="m23 29 5 3m9-7-4 5m-8 9 5-1" fill="none" stroke="#d87937" stroke-width="2" stroke-linecap="round"/>
+              <path d="M18 37c-4 0-6-3-7-6m35 6c4 0 6-3 7-6" fill="none" stroke="#ed934d" stroke-width="3" stroke-linecap="round"/>
+              <path d="M17 39h30l-3 10c-1 3-4 5-8 5H28c-4 0-7-2-8-5l-3-10Z" fill="#fff5df"/>
+              <path d="M14 37h36" fill="none" stroke="#f1bf74" stroke-width="4" stroke-linecap="round"/>
+              <path d="M25 35c2 2 5 2 7 0" fill="none" stroke="#4d3427" stroke-width="1.7" stroke-linecap="round"/>
+              <circle cx="24" cy="30" r="1.4" fill="#4d3427"/><circle cx="35" cy="28" r="1.4" fill="#4d3427"/>
+            </svg>
+            <span class="brand-name">Second Harvest<small>KITCHEN · GOOD FOOD DESERVES A SECOND CHANCE</small></span>
+          </a>
+          <p class="footer-about">A community-powered food rescue kitchen serving good meals and a little more hope, one stop at a time.</p>
+        </div>
+        <div>
+          <h3>Get the good stuff</h3>
+          <p class="newsletter-copy">Get weekly Mystery Menu updates straight from our kitchen.</p>
+          <form class="newsletter-form" id="newsletter-form">
+            <label for="newsletter-email" class="visually-hidden">Your email address</label>
+            <input id="newsletter-email" type="email" placeholder="Your email address" autocomplete="email" required>
+            <button class="button" type="submit">Count me in</button>
+          </form>
+          <p class="form-message" id="form-message" aria-live="polite"></p>
+          <div class="socials" aria-label="Social media">
+            <a class="social-link" href="https://www.instagram.com/" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r=".7" fill="currentColor"/></svg></a>
+            <a class="social-link" href="https://www.facebook.com/" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24"><path d="M14 21v-8h3l.5-4H14V7c0-1.2.4-2 2-2h1.7V1.4C17 1.2 15.8 1 14.5 1 11.6 1 10 2.7 10 6v3H7v4h3v8z"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-location">
+          <h3>Find our kitchen</h3>
+          <p>Cooking up good things across<br>Sydney, NSW, Australia.</p>
+          <p><a href="mailto:hello@secondharvestkitchen.org.au">Say hello →</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Second Harvest Kitchen. Made with care in Sydney.</span>
+        <span><a href="#mission">Our mission</a> &nbsp;·&nbsp; <a href="#rewards">Back the project</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="reward-dialog" aria-labelledby="reward-dialog-title">
+    <div class="dialog-content">
+      <button class="dialog-close" type="button" aria-label="Close dialog">×</button>
+      <span class="eyebrow">You’re a good egg</span>
+      <h2 id="reward-dialog-title">Your kindness goes a long way.</h2>
+      <p>You’ve picked a lovely reward. This campaign preview isn’t connected to a payment provider, but your pledge would help get rescued food on the road.</p>
+      <div class="pledge-summary"><span id="pledge-name"></span><span id="pledge-amount"></span></div>
+      <button class="button" id="pledge-confirm" type="button">Lovely, got it!</button>
+    </div>
+  </dialog>
+  <dialog class="video-dialog" id="video-dialog" aria-label="Our story">
+    <div class="dialog-content">
+      <button class="dialog-close" type="button" aria-label="Close video">×</button>
+      <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="A colourful community meal">
+      <div class="video-dialog-copy">
+        <span class="eyebrow">60-second campaign video concept · Sydney, Australia</span>
+        <h2>Good food brings us together.</h2>
+        <p>A supermarket aisle empties into bins, then the footage rewinds: surplus food returns to crates and heads to our vibrant truck. At dusk, smiling commuters tuck into steaming bowls of soup.</p>
+        <div class="story-beats" aria-label="Campaign video story beats">
+          <div class="story-beat"><span>Opening</span><strong>Food waste time-lapse</strong></div>
+          <div class="story-beat"><span>The rewind</span><strong>Surplus back in crates</strong></div>
+          <div class="story-beat"><span>The payoff</span><strong>Soup shared at dusk</strong></div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <style>.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }</style>
+  <script>
+    const toast = document.querySelector("#toast");
+    let toastTimer;
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove("show"), 3200);
+    }
+
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector("#nav-links");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Open navigation menu" : "Close navigation menu");
+      navLinks.classList.toggle("open", !isOpen);
+    });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation menu");
+    }));
+
+    const rewardDialog = document.querySelector("#reward-dialog");
+    document.querySelectorAll(".select-reward").forEach(button => button.addEventListener("click", () => {
+      document.querySelector("#pledge-name").textContent = button.dataset.reward;
+      document.querySelector("#pledge-amount").textContent = button.dataset.amount + " AUD";
+      rewardDialog.showModal();
+    }));
+    document.querySelector("#pledge-confirm").addEventListener("click", () => rewardDialog.close());
+
+    const videoDialog = document.querySelector("#video-dialog");
+    document.querySelector(".play-button").addEventListener("click", () => videoDialog.showModal());
+    document.querySelectorAll(".dialog-close").forEach(button => button.addEventListener("click", () => button.closest("dialog").close()));
+    [rewardDialog, videoDialog].forEach(dialog => dialog.addEventListener("click", event => {
+      if (event.target === dialog) dialog.close();
+    }));
+
+    document.querySelector(".share-button").addEventListener("click", async () => {
+      const shareData = { title: "Second Harvest Kitchen", text: "Help us turn rescued supermarket surplus into pay-what-you-can community meals in Sydney.", url: window.location.href };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+        } catch (error) {
+          if (error.name !== "AbortError") showToast("Sorry, sharing didn’t work this time.");
+        }
+      } else if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          showToast("Campaign link copied — thanks for spreading the word!");
+        } catch {
+          showToast("Sorry, we couldn’t copy the link. You can copy it from your browser’s address bar.");
+        }
+      } else {
+        showToast("Copy this page’s address to share the campaign with a friend.");
+      }
+    });
+
+    document.querySelector("#newsletter-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const email = document.querySelector("#newsletter-email");
+      if (!email.checkValidity()) {
+        email.reportValidity();
+        return;
+      }
+      document.querySelector("#form-message").textContent = "Thanks for being here! Newsletter sign-up isn’t connected just yet.";
+      email.value = "";
+    });
+  </script>
+</body>
+</html>
