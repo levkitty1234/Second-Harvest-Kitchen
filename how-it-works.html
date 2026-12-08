@@ -59,8 +59,8 @@
       <div class="wrap">
         <div class="page-section-heading">
           <span class="eyebrow">Accompanying campaign film · 60 seconds</span>
-          <h2>Watch the waste turn around.</h2>
-          <p>The launch video opens on a supermarket aisle emptied into bins, rewinds the food back into crates, then follows it to our truck at dusk.</p>
+          <h2>Turn the waste around.</h2>
+          <p>The film itself hasn’t been produced yet. Here’s the storyboard and a ready-to-copy prompt for an AI video tool.</p>
         </div>
         <div class="storyboard">
           <article class="storyboard-card">
@@ -77,6 +77,25 @@
           </article>
         </div>
         <p class="page-note">Storyboard preview for the 60-second campaign video concept.</p>
+        <div class="video-prompt-card">
+          <span class="eyebrow">Ready to paste into an AI video tool</span>
+          <h3>Campaign video generation prompt</h3>
+          <p>Use this as a starting prompt, then add your preferred video model’s aspect ratio and style settings.</p>
+          <pre><code id="video-prompt">Create a 60-second, 16:9 crowdfunding campaign film for Second Harvest Kitchen, a Sydney food-rescue social enterprise. Cinematic but authentic; warm golden-hour and dusk light; appetizing close-ups; candid smiles; gentle upbeat acoustic percussion; natural Australian street ambience; inclusive casting; documentary feel.
+
+0–12 seconds: A time-lapse shows a supermarket aisle emptying at closing time as crates of fresh, slightly bruised produce and near-expiry bakery items are set aside beside waste bins. Keep the mood thoughtful, never graphic.
+
+12–23 seconds: Reverse the footage so the still-good food returns to clean crates. Follow an insulated van collecting it from a grocer loading dock at 4:00 PM.
+
+23–38 seconds: In a community kitchen, chefs wash and chop rescued vegetables, stir a hearty curry and roasted pumpkin soup, and toast sandwiches. Show inedible scraps going to compost.
+
+38–52 seconds: At dusk near a Sydney university and train station, the mobile food truck serves steaming soup to smiling students and commuters. Show a welcoming pay-what-you-can meal and the idea that each paid meal can help fund a free one. Portray everyone with warmth and dignity; avoid poverty stereotypes.
+
+52–60 seconds: A hopeful wide shot of neighbours sharing a meal. End on a clean title card: “Second Harvest Kitchen — Good food deserves a second chance” and “Back the project.”
+
+Use smooth, satisfying transitions, especially for the rewind; no visible supermarket brands; no invented statistics; leave clear space for subtitles and the campaign URL.</code></pre>
+          <button class="button" type="button" id="copy-video-prompt">Copy video prompt <span aria-hidden="true">↗</span></button>
+        </div>
       </div>
     </section>
 
@@ -102,5 +121,6 @@
       <div class="footer-bottom"><span>© 2025 Second Harvest Kitchen · Made with care in Sydney.</span><span><a href="mission.html">Our mission</a> · <a href="second-serve.html">Second Serve</a> · <a href="rewards.html">Rewards</a></span></div>
     </div>
   </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

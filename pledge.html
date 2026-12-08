@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf6f0">
+  <meta name="description" content="Preview a Second Harvest Kitchen pledge. This demo checkout does not collect details or process payments.">
+  <title>Demo Pledge — Second Harvest Kitchen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="index.html"><img class="brand-mark" src="logo.svg" alt=""><span class="brand-name">Second Harvest<small>KITCHEN · GOOD FOOD DESERVES A SECOND CHANCE</small></span></a>
+      <div class="nav-links" id="nav-links">
+        <a href="mission.html">Our Mission</a><a href="how-it-works.html">How It Works</a><a href="rewards.html" aria-current="page">Rewards</a><a href="impact.html">Live Impact</a><a href="second-serve.html">Second Serve</a>
+      </div>
+      <a class="button nav-cta" href="rewards.html">All Rewards <span aria-hidden="true">→</span></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </nav>
+  </header>
+  <main>
+    <section class="interior-hero">
+      <div class="wrap">
+        <span class="eyebrow">Pledge preview · no payment processed</span>
+        <h1>Your kindness goes a long way.</h1>
+        <p>This sample checkout shows how a pledge could look. The details below are placeholders; nothing is sent, saved or charged.</p>
+      </div>
+    </section>
+    <section class="page-section">
+      <div class="wrap">
+        <div class="demo-alert" role="note"><strong>DEMO CHECKOUT:</strong> This page is for preview only. It does not collect personal or card details, connect to a payment provider, or move money.</div>
+        <div class="checkout-grid">
+          <section class="checkout-card" aria-labelledby="checkout-title">
+            <h2 id="checkout-title">Your details</h2>
+            <p>Example fields are already filled in so you can preview the flow. They are read-only sample values.</p>
+            <form id="demo-pledge-form">
+              <div class="checkout-fields">
+                <label class="checkout-field">Full name
+                  <input type="text" value="Sample Supporter" readonly aria-readonly="true" autocomplete="off">
+                </label>
+                <label class="checkout-field">Email address
+                  <input type="email" value="hello@example.com" readonly aria-readonly="true" autocomplete="off">
+                </label>
+                <label class="checkout-field">Payment method
+                  <input type="text" value="Demo card · not charged" readonly aria-readonly="true" autocomplete="off">
+                </label>
+                <label class="checkout-field">Card number
+                  <input type="text" value="••••  ••••  ••••  ••••" readonly aria-readonly="true" autocomplete="off">
+                </label>
+                <label class="checkout-field">Expiry date
+                  <input type="text" value="MM / YY" readonly aria-readonly="true" autocomplete="off">
+                </label>
+                <label class="checkout-field">Security code
+                  <input type="text" value="•••" readonly aria-readonly="true" autocomplete="off">
+                </label>
+              </div>
+              <button class="button" type="submit">Show demo transaction <span aria-hidden="true">→</span></button>
+            </form>
+            <div class="demo-alert" id="pledge-error" role="alert" hidden>No reward was selected. <a href="rewards.html">Choose a reward first →</a></div>
+            <section class="transaction-receipt" id="transaction-receipt" tabindex="-1" aria-live="polite" hidden>
+              <span class="eyebrow">Demo transaction complete</span>
+              <h2>Your preview is all set.</h2>
+              <p><strong>Transaction status: SIMULATED.</strong> No payment was submitted and no funds were moved.</p>
+              <span class="demo-receipt-id" id="transaction-receipt-id"></span>
+              <p>Your selected reward is shown on the receipt summary. Thanks for supporting a more thoughtful food system.</p>
+              <a class="button button-green" href="rewards.html">Back to rewards</a>
+            </section>
+          </section>
+          <aside class="checkout-summary">
+            <span class="eyebrow">Your pledge summary</span>
+            <h2>One more meal shared.</h2>
+            <div class="checkout-line"><span>Selected reward</span><strong id="pledge-name">Loading reward…</strong></div>
+            <div class="checkout-total"><span>Demo total</span><span id="pledge-amount">—</span></div>
+            <p class="page-note">This preview is not a real transaction. Payment processing can be added later with a secure provider.</p>
+            <a class="page-card-link" href="rewards.html">Change your reward <span aria-hidden="true">→</span></a>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div><a class="brand footer-brand" href="index.html"><img class="brand-mark" src="logo.svg" alt=""><span class="brand-name">Second Harvest<small>KITCHEN · GOOD FOOD DESERVES A SECOND CHANCE</small></span></a><p class="footer-about">A community-powered kitchen rescuing food and sharing good meals across Sydney.</p></div>
+        <div><h3>Questions about the campaign?</h3><p class="newsletter-copy">We’d love to hear from you.</p><p><a href="mailto:hello@secondharvestkitchen.org.au">Say hello →</a></p></div>
+        <div class="footer-location"><h3>Back to the campaign</h3><p>Explore our work, impact and school-gate program.</p><p><a href="index.html">Campaign home →</a></p></div>
+      </div>
+      <div class="footer-bottom"><span>© 2025 Second Harvest Kitchen · Made with care in Sydney.</span><span><a href="rewards.html">All rewards</a> · <a href="second-serve.html">Second Serve</a></span></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -15,20 +15,6 @@ document.querySelectorAll(".menu-toggle").forEach(menuToggle => {
   }));
 });
 
-const rewardDialog = document.querySelector("#reward-dialog");
-if (rewardDialog) {
-  document.querySelectorAll(".select-reward").forEach(button => button.addEventListener("click", () => {
-    document.querySelector("#pledge-name").textContent = button.dataset.reward;
-    document.querySelector("#pledge-amount").textContent = button.dataset.amount + " AUD";
-    rewardDialog.showModal();
-  }));
-  document.querySelector("#pledge-confirm").addEventListener("click", () => rewardDialog.close());
-  document.querySelector(".dialog-close").addEventListener("click", () => rewardDialog.close());
-  rewardDialog.addEventListener("click", event => {
-    if (event.target === rewardDialog) rewardDialog.close();
-  });
-}
-
 const toast = document.querySelector("#toast");
 let toastTimer;
 function showToast(message) {
@@ -37,6 +23,53 @@ function showToast(message) {
   toast.classList.add("show");
   window.clearTimeout(toastTimer);
   toastTimer = window.setTimeout(() => toast.classList.remove("show"), 3200);
+}
+
+const videoPromptButton = document.querySelector("#copy-video-prompt");
+if (videoPromptButton) {
+  videoPromptButton.addEventListener("click", async () => {
+    const prompt = document.querySelector("#video-prompt").textContent.trim();
+    if (!navigator.clipboard || !window.isSecureContext) {
+      showToast("Select the prompt text and copy it to use in your video tool.");
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(prompt);
+      showToast("Video prompt copied — ready to paste into your AI video tool.");
+    } catch {
+      showToast("Couldn’t copy the prompt. Select the text and copy it instead.");
+    }
+  });
+}
+
+const pledgeForm = document.querySelector("#demo-pledge-form");
+if (pledgeForm) {
+  const pledges = {
+    "kitchen-15": { name: "The Wonky Veggie Hero", amount: "$15 AUD" },
+    "kitchen-40": { name: "The Lunchtime Regular", amount: "$40 AUD" },
+    "kitchen-100": { name: "The Zero-Waste Chef", amount: "$100 AUD" },
+    "serve-10": { name: "The Mystery Box Sponsor", amount: "$10 AUD" },
+    "serve-25": { name: "The Second Serve Supporter", amount: "$25 AUD" }
+  };
+  const rewardId = new URLSearchParams(window.location.search).get("reward");
+  const selectedPledge = Object.hasOwn(pledges, rewardId) ? pledges[rewardId] : null;
+  if (!selectedPledge) {
+    pledgeForm.hidden = true;
+    document.querySelector("#pledge-error").hidden = false;
+    document.querySelector("#pledge-name").textContent = "No reward selected";
+    document.querySelector("#pledge-amount").textContent = "—";
+  } else {
+    document.querySelector("#pledge-name").textContent = selectedPledge.name;
+    document.querySelector("#pledge-amount").textContent = selectedPledge.amount;
+    pledgeForm.addEventListener("submit", event => {
+      event.preventDefault();
+      document.querySelector("#transaction-receipt-id").textContent = "DEMO-" + Date.now().toString(36).toUpperCase();
+      pledgeForm.hidden = true;
+      const receipt = document.querySelector("#transaction-receipt");
+      receipt.hidden = false;
+      receipt.focus();
+    });
+  }
 }
 
 document.querySelector(".share-button")?.addEventListener("click", async () => {

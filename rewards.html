@@ -52,7 +52,7 @@
             <p class="reward-price">$15 <span>AUD</span></p>
             <h3>The Wonky Veggie Hero</h3>
             <ul><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>A digital thank-you card</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>One hot meal donated in your name</li></ul>
-            <button class="button button-green select-reward" type="button" data-reward="The Wonky Veggie Hero" data-amount="$15">Select reward <span aria-hidden="true">→</span></button>
+            <a class="button button-green" href="pledge.html?reward=kitchen-15">Select reward <span aria-hidden="true">→</span></a>
           </article>
           <article class="reward-card popular">
             <span class="popular-tag">Most popular</span>
@@ -60,14 +60,14 @@
             <p class="reward-price">$40 <span>AUD</span></p>
             <h3>The Lunchtime Regular</h3>
             <ul><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>A reusable Second Harvest insulated soup flask</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Two free food truck meal vouchers</li></ul>
-            <button class="button select-reward" type="button" data-reward="The Lunchtime Regular" data-amount="$40">Select reward <span aria-hidden="true">→</span></button>
+            <a class="button" href="pledge.html?reward=kitchen-40">Select reward <span aria-hidden="true">→</span></a>
           </article>
           <article class="reward-card">
             <span class="reward-level">Tier 03 · For the kitchen hero</span>
             <p class="reward-price">$100 <span>AUD</span></p>
             <h3>The Zero-Waste Chef</h3>
             <ul><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>A spot at our Sunday “Cook With Scraps” workshop</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>A limited-edition recipe zine</li></ul>
-            <button class="button button-green select-reward" type="button" data-reward="The Zero-Waste Chef" data-amount="$100">Select reward <span aria-hidden="true">→</span></button>
+            <a class="button button-green" href="pledge.html?reward=kitchen-100">Select reward <span aria-hidden="true">→</span></a>
           </article>
         </div>
       </div>
@@ -86,14 +86,14 @@
             <p class="reward-price">$10 <span>AUD</span></p>
             <h3>The Mystery Box Sponsor</h3>
             <ul><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Sponsor five free Mystery Boxes for students</li></ul>
-            <button class="button button-green select-reward" type="button" data-reward="The Mystery Box Sponsor" data-amount="$10">Select reward <span aria-hidden="true">→</span></button>
+            <a class="button button-green" href="pledge.html?reward=serve-10">Select reward <span aria-hidden="true">→</span></a>
           </article>
           <article class="reward-card">
             <span class="reward-level">For the reusable-everyday fan</span>
             <p class="reward-price">$25 <span>AUD</span></p>
             <h3>The Second Serve Supporter</h3>
             <ul><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>A reusable Second Serve stainless steel spork and sticker</li></ul>
-            <button class="button select-reward" type="button" data-reward="The Second Serve Supporter" data-amount="$25">Select reward <span aria-hidden="true">→</span></button>
+            <a class="button" href="pledge.html?reward=serve-25">Select reward <span aria-hidden="true">→</span></a>
           </article>
         </div>
         <p class="page-note">Pledges are shown in Australian dollars. This campaign preview is not connected to a payment provider; no payment is taken here.</p>
@@ -110,15 +110,5 @@
       <div class="footer-bottom"><span>© 2025 Second Harvest Kitchen · Made with care in Sydney.</span><span><a href="mission.html">Our mission</a> · <a href="how-it-works.html">How it works</a> · <a href="second-serve.html">Second Serve</a></span></div>
     </div>
   </footer>
-  <dialog class="reward-dialog" id="reward-dialog" aria-labelledby="reward-dialog-title">
-    <div class="reward-dialog-content">
-      <button class="dialog-close" type="button" aria-label="Close dialog">×</button>
-      <span class="eyebrow">You’re a good egg</span>
-      <h2 id="reward-dialog-title">Your kindness goes a long way.</h2>
-      <p>You’ve picked a lovely reward. This campaign preview isn’t connected to a payment provider, but your pledge would help get rescued food on the road.</p>
-      <div class="pledge-summary"><span id="pledge-name"></span><span id="pledge-amount"></span></div>
-      <button class="button" id="pledge-confirm" type="button">Lovely, got it!</button>
-    </div>
-  </dialog>
 </body>
 </html>
